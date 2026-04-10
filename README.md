@@ -1,64 +1,32 @@
-# Churn Predictor and Dashboard
-### (Random Forest Classifier for unbalanced discrete data)
+The provided code is a comprehensive data preprocessing pipeline for a dataset used to predict customer churn. The pipeline includes the following steps:
 
-## Contents
+1. **Data Cleaning**: The `fillType` function cleans and preprocesses the data by removing empty values, converting data types, and making the first row as column labels.
+2. **Data Resampling**: The `resampleData` function resamples the dataset to match the original distribution of churned customers (5174) while maintaining a balanced ratio of churned and non-churned customers.
+3. **Feature Engineering**: The `prepareData` function encodes categorical variables, scales numerical features using Min-Max Scaler, and prepares the data for modeling.
 
-- [How to run](#how-to-run)
-- [Introduction](#introduction)
-- [Data Overview](#data-overview)
-- [Results](#results)
-- [Conclusion](#conclusion)
-  
-## How to Run
+The code also includes a model pipeline that uses a trained machine learning model to predict customer churn based on the preprocessed data.
 
-<br>
+**Improvement Suggestions:**
 
-**To run the ML notebook:**
-With Docker installed and running, build the Docker image with the following command
+1. **Model Selection**: Consider using more advanced models such as Random Forest, Gradient Boosting, or Neural Networks to improve prediction accuracy.
+2. **Hyperparameter Tuning**: Perform hyperparameter tuning using techniques like Grid Search or Random Search to optimize model performance.
+3. **Feature Engineering**: Explore additional feature engineering techniques, such as interaction terms or polynomial transformations, to capture more complex relationships between features and churn.
+4. **Data Quality Checks**: Regularly perform data quality checks to ensure the integrity of the dataset and detect any potential issues before they affect model performance.
+5. **Model Evaluation**: Use metrics like AUC-ROC, accuracy, and precision to evaluate model performance and track improvements over time.
 
-<br>
+**Code Organization:**
 
-```
-docker build -t churn-app .
-```
+The code is well-organized into separate functions for each step of the data preprocessing pipeline. This makes it easy to understand and maintain the codebase. However, consider adding more comments and docstrings to explain the purpose and behavior of each function.
 
-<br>
+**Best Practices:**
 
-And run it
+1. **Use Meaningful Variable Names**: Use descriptive variable names to improve code readability.
+2. **Follow PEP 8 Guidelines**: Adhere to PEP 8 style guidelines for Python code formatting and indentation.
+3. **Use Type Hints**: Add type hints to indicate the expected data types of function parameters and return values.
+4. **Consider Using a More Robust Data Preprocessing Library**: Libraries like Pandas, NumPy, and Scikit-learn provide robust data preprocessing functions that can simplify the codebase.
 
-<br>
+**Additional Resources:**
 
-```
-docker run -p 8501 churn-app
-```
-
-## Introduction
-
-This repository was made to build a classifier that predicts Churn rates and displays data using the streamlit web framework.
-
-<br/>
-
-The data was collected from [this database](https://www.kaggle.com/datasets/abdullah0a/telecom-customer-churn-insights-for-analysis) and it was cleaned and resampled to have a better representation of the minority class.
-After that, I built a RF Classifier that predicted Churn with 89,3% precision in the validation set. The data was displayed in an app with Streamlit. 
-
-<br/>
-
-
-## Results
-
-**Images of the application that can be acessed with [this link](https://churn-dash.streamlit.app/).**
-
-![](https://github.com/isaiapedro/churn-prediction/blob/main/assets/homepage.png)
-
-<br>
-<br>
-
-![](https://github.com/isaiapedro/churn-prediction/blob/main/assets/prediction.png)
-
-## Conclusion
-
-Thanks for reading up until here. I had a ton of fun doing this notebook and got a lot of useful insights on Unbalanced data and how to work with Streamlit applications.
-
-If you want to see more Kaggle solutions, see the Flower Classification Problem or go to my github page. Feel free to reach me on [LinkedIn](https://www.linkedin.com/in/isaiapedro/) or my [Webpage](https://github.com/isaiapedro/Portfolio-Website).
-
-Bye! 👋
+1. **Scikit-learn Documentation**: Consult the Scikit-learn documentation for more information on machine learning algorithms and techniques.
+2. **Pandas Documentation**: Refer to the Pandas documentation for more information on data manipulation and analysis.
+3. **Python Data Science Handbook**: The Python Data Science Handbook provides an excellent introduction to data science concepts, including data preprocessing and modeling.
