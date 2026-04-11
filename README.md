@@ -1,64 +1,31 @@
-# Churn Predictor and Dashboard
-### (Random Forest Classifier for unbalanced discrete data)
+The code you provided is a Python script that appears to be part of a larger project, possibly a machine learning model for predicting churn based on customer data. Here's a breakdown of the different sections and their purposes:
 
-## Contents
+**Data Preprocessing**
 
-- [How to run](#how-to-run)
-- [Introduction](#introduction)
-- [Data Overview](#data-overview)
-- [Results](#results)
-- [Conclusion](#conclusion)
-  
-## How to Run
+* The `preprocess.py` file contains functions for preprocessing the data:
+	+ `fillType(df)`: fills missing values in the dataset
+	+ `resampleData(df)`: resamples the data to balance the number of churned and non-churned customers
+	+ `prepareData(df)`: scales the features using Min-Max Scaler and returns the preprocessed data
 
-<br>
+**Scalering**
 
-**To run the ML notebook:**
-With Docker installed and running, build the Docker image with the following command
+* The `scaler.pkl` file contains a saved instance of the Min-Max Scaler, which is used to scale the features in the dataset.
 
-<br>
+**Model Training and Prediction**
 
-```
-docker build -t churn-app .
-```
+* The main script (not shown) likely uses the preprocessed data to train a machine learning model for predicting churn.
+* The prediction logic is not shown, but it's likely that the trained model is used to make predictions on new, unseen data.
 
-<br>
+**Notes**
 
-And run it
+* The code appears to be using a technique called "oversampling" to balance the number of churned and non-churned customers. This can help improve the accuracy of the model by reducing class imbalance.
+* The `resampleData` function uses the `resample` function from scikit-learn to resample the data. This is done to ensure that the number of churned and non-churned customers is roughly balanced in the dataset.
+* The `prepareData` function scales the features using Min-Max Scaler, which is a common technique for feature scaling.
 
-<br>
+**Suggestions**
 
-```
-docker run -p 8501 churn-app
-```
+* Consider adding more comments and docstrings to explain the purpose of each section and function.
+* You may want to consider using more robust techniques for handling missing values and class imbalance, such as imputation or oversampling with SMOTE.
+* The use of Min-Max Scaler for feature scaling is a common technique, but you may want to consider other scaling methods, such as StandardScaler or RobustScaler, depending on the nature of your data.
 
-## Introduction
-
-This repository was made to build a classifier that predicts Churn rates and displays data using the streamlit web framework.
-
-<br/>
-
-The data was collected from [this database](https://www.kaggle.com/datasets/abdullah0a/telecom-customer-churn-insights-for-analysis) and it was cleaned and resampled to have a better representation of the minority class.
-After that, I built a RF Classifier that predicted Churn with 89,3% precision in the validation set. The data was displayed in an app with Streamlit. 
-
-<br/>
-
-
-## Results
-
-**Images of the application that can be acessed with [this link](https://churn-dash.streamlit.app/).**
-
-![](https://github.com/isaiapedro/churn-prediction/blob/main/assets/homepage.png)
-
-<br>
-<br>
-
-![](https://github.com/isaiapedro/churn-prediction/blob/main/assets/prediction.png)
-
-## Conclusion
-
-Thanks for reading up until here. I had a ton of fun doing this notebook and got a lot of useful insights on Unbalanced data and how to work with Streamlit applications.
-
-If you want to see more Kaggle solutions, see the Flower Classification Problem or go to my github page. Feel free to reach me on [LinkedIn](https://www.linkedin.com/in/isaiapedro/) or my [Webpage](https://github.com/isaiapedro/Portfolio-Website).
-
-Bye! 👋
+Overall, the code appears to be well-structured and follows good practices. However, there are always opportunities for improvement and optimization!
