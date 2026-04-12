@@ -1,74 +1,47 @@
-# Churn Predictor and Dashboard
-### (Random Forest Classifier for unbalanced discrete data)
+The code provided appears to be a part of a machine learning project, specifically a classification model trained on customer churn data. The code is written in Python and utilizes various libraries such as Pandas, NumPy, Scikit-learn, and Joblib.
 
-The code is a Python script that is part of a larger project, a machine learning model for predicting churn based on customer data. Here's a breakdown of the different sections and their purposes:
+Here's a high-level overview of the code:
 
-## Contents
+1. **Data Preprocessing**:
+	* The `preprocessing.py` file contains functions for preprocessing the data.
+	* The `fillType` function cleans and transforms the data by making the first row as column labels, filling empty values, and changing data types.
+	* The `resampleData` function resamples the data to balance the number of customers who churned and those who did not.
+	* The `prepareData` function splits the data into features (X) and target variables (y), encodes categorical variables, scales numerical features using Min-Max Scaler, and saves the scaler object as a pickle file.
+2. **Model Training**:
+	* The code assumes that a machine learning model is trained on the preprocessed data.
+3. **Prediction**:
+	* The `predict` function takes in new customer data and uses the saved scaler object to scale the features.
+	* It then passes the scaled data through the trained model to predict the churn probability.
 
-- [How to run](#how-to-run)
-- [Architecture](#architecture)
-- [Sugestions](#sugestions)
-- [Conclusion](#conclusion)
-  
-## How to Run
+Some potential issues with the code:
 
-<br>
+1. **Data Quality**: The code assumes that the input data is clean and well-formatted. However, in a real-world scenario, data quality issues can arise from various sources, such as missing values, incorrect formatting, or inconsistent data.
+2. **Scalability**: The `prepareData` function scales all numerical features using Min-Max Scaler. This might not be suitable for large datasets or high-dimensional feature spaces, where other scaling techniques like Standardization or Robust Scaling might be more appropriate.
+3. **Model Selection**: The code assumes that a specific machine learning model is used for classification. However, in practice, it's essential to evaluate the performance of different models and select the best one based on the dataset and problem requirements.
 
-**To run the ML notebook:**
-With Docker installed and running, build the Docker image with the following command
+To improve the code:
 
-<br>
+1. **Add Data Validation**: Implement data validation checks to ensure that the input data is clean, well-formatted, and consistent.
+2. **Explore Different Scaling Techniques**: Consider using alternative scaling techniques for numerical features, such as Standardization or Robust Scaling, depending on the dataset and problem requirements.
+3. **Model Selection and Hyperparameter Tuning**: Implement model selection and hyperparameter tuning to find the best-performing model for the classification task.
 
+Here's an updated version of the `prepareData` function that addresses some of these concerns:
+```python
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+def prepareData(df):
+    # Split data into features (X) and target variables (y)
+    X = df.drop('Churn', axis=1)
+    y = df['Churn']
+
+    # Encode categorical variables
+    X = pd.get_dummies(X, columns=['Partner', 'Dependents', 'InternetService'])
+
+    # Scale numerical features using StandardScaler
+    scaler = StandardScaler()
+    X[['tenure', 'MonthlyCharges', 'TotalCharges']] = scaler.fit_transform(X[['tenure', 'MonthlyCharges', 'TotalCharges']])
+
+    return X, y
 ```
-docker build -t churn-app .
-```
-
-<br>
-
-And run it
-
-<br>
-
-```
-docker run -p 8501 churn-app
-```
-
-## Architecture
-
-**Data Preprocessing**
-
-* The `preprocess.py` file contains functions for preprocessing the data:
-	+ `fillType(df)`: fills missing values in the dataset
-	+ `resampleData(df)`: resamples the data to balance the number of churned and non-churned customers
-	+ `prepareData(df)`: scales the features using Min-Max Scaler and returns the preprocessed data
-
-**Scalering**
-
-* The `scaler.pkl` file contains a saved instance of the Min-Max Scaler, which is used to scale the features in the dataset.
-
-**Model Training and Prediction**
-
-* The main script (not shown) likely uses the preprocessed data to train a machine learning model for predicting churn.
-* The prediction logic is not shown, but it's likely that the trained model is used to make predictions on new, unseen data.
-
-**Notes**
-
-* The code appears to be using a technique called "oversampling" to balance the number of churned and non-churned customers. This can help improve the accuracy of the model by reducing class imbalance.
-* The `resampleData` function uses the `resample` function from scikit-learn to resample the data. This is done to ensure that the number of churned and non-churned customers is roughly balanced in the dataset.
-* The `prepareData` function scales the features using Min-Max Scaler, which is a common technique for feature scaling.
-
-## Sugestions
-
-* Add more comments and docstrings to explain the purpose of each section and function.
-* Consider using more robust techniques for handling missing values and class imbalance, such as imputation or oversampling with SMOTE.
-* The use of Min-Max Scaler for feature scaling is a common technique, but you may want to consider other scaling methods, such as StandardScaler or RobustScaler, depending on the nature of your data.
-
-## Conclusion
-
-Thanks for reading up until here. I had a ton of fun doing this notebook and got a lot of useful insights on Unbalanced data and how to work with Streamlit applications.
-
-If you want to see more projects, go to my github page. Feel free to reach me on [LinkedIn](https://www.linkedin.com/in/isaiapedro/) or my [Webpage](https://github.com/isaiapedro/Portfolio-Website).
-
-Bye! 👋
-
-
+Note that this updated version uses StandardScaler instead of Min-Max Scaler and encodes categorical variables using Pandas' `get_dummies` function.
